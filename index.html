@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5e400" />
+    <title>Store Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" aria-label="Ir al inicio" data-action="home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16l-1.6 9.2H5.8L4 7.5Zm3-3h10l1 3H6l1-3Zm2.5 14.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+          </span>
+          <span class="brand-name">Store <b>Market</b></span>
+        </button>
+
+        <form class="search" id="searchForm">
+          <input id="searchInput" type="search" placeholder="Buscar productos, marcas y mas..." aria-label="Buscar productos" />
+          <button type="submit" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+          </button>
+        </form>
+
+        <nav class="account-nav" aria-label="Cuenta">
+          <button class="nav-link" data-action="account">
+            <span class="avatar">JA</span>
+            <span class="nav-copy"><small>Hola,</small><strong>Juan Perez</strong></span>
+          </button>
+          <button class="icon-nav" data-action="favorites" aria-label="Favoritos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+            <span class="badge" id="favoriteCount">0</span>
+          </button>
+          <button class="icon-nav" data-action="cart" aria-label="Carrito">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6m4.5 13.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+            <span class="badge" id="cartCount">0</span>
+          </button>
+        </nav>
+      </div>
+      <div class="category-strip">
+        <button class="category-menu" id="categoryMenu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Categorias
+        </button>
+        <div class="category-links" id="categoryLinks">
+          <button data-category="Ofertas">Ofertas</button>
+          <button data-category="Tecnologia">Tecnologia</button>
+          <button data-category="Hogar">Hogar</button>
+          <button data-category="Moda">Moda</button>
+          <button data-category="Deportes">Deportes</button>
+          <button data-category="Supermercado">Supermercado</button>
+        </div>
+        <button class="sell-link" data-action="sell">Vender</button>
+        <button class="admin-link" data-action="admin">Administrador</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Promociones destacadas">
+        <div class="hero-track" id="heroTrack">
+          <article class="hero-slide hero-slide-one active">
+            <div class="hero-copy">
+              <span class="hero-kicker">STORE MARKET DAYS</span>
+              <h1>Hasta 40% OFF</h1>
+              <p>En tecnologia, hogar y mucho mas</p>
+              <button class="primary-button" data-category="Ofertas">Ver ofertas</button>
+            </div>
+            <div class="hero-products" aria-hidden="true">
+              <div class="hero-circle"></div>
+              <img class="hero-phone" src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=700&q=85" alt="" />
+              <img class="hero-headphones" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=85" alt="" />
+            </div>
+          </article>
+          <article class="hero-slide hero-slide-two">
+            <div class="hero-copy">
+              <span class="hero-kicker">NUEVA TEMPORADA</span>
+              <h1>Renueva tu hogar</h1>
+              <p>Diseno y confort a precios increibles</p>
+              <button class="primary-button" data-category="Hogar">Explorar hogar</button>
+            </div>
+            <div class="hero-products" aria-hidden="true">
+              <div class="hero-circle"></div>
+              <img class="hero-phone" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=85" alt="" />
+            </div>
+          </article>
+        </div>
+        <button class="hero-arrow hero-prev" id="heroPrev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="hero-arrow hero-next" id="heroNext" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="hero-dots" id="heroDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button></div>
+      </section>
+
+      <section class="benefits" aria-label="Beneficios">
+        <article><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3V7Zm11 4h4l3 3v3h-7v-6ZM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></span><div><strong>Envio gratis</strong><small>En compras seleccionadas</small></div></article>
+        <article><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-4-9 3 3 5-6"/></svg></span><div><strong>Compra protegida</strong><small>Recibe tu pedido o te devolvemos el dinero</small></div></article>
+        <article><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5Zm4 4h8M8 13h5"/></svg></span><div><strong>Hasta 12 cuotas</strong><small>Con tarjetas participantes</small></div></article>
+      </section>
+
+      <section class="product-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">PARA TI</span>
+            <h2 id="sectionTitle">Productos destacados</h2>
+          </div>
+          <button class="view-all" data-category="Todos">Ver todo <span>&rarr;</span></button>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-action="closeCart"></div>
+      <aside>
+        <header><h2>Tu carrito</h2><button data-action="closeCart" aria-label="Cerrar">&times;</button></header>
+        <div id="cartItems" class="cart-items"></div>
+        <footer><div><span>Total</span><strong id="cartTotal">$0</strong></div><button id="checkoutButton">Finalizar compra</button></footer>
+      </aside>
+    </div>
+
+    <div class="modal-layer" id="checkoutModal" hidden>
+      <div class="modal-backdrop" data-action="closeCheckout"></div>
+      <section class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+        <header class="modal-heading">
+          <div><span class="eyebrow">DATOS DE ENVIO</span><h2 id="checkoutTitle">Completa tu compra</h2></div>
+          <button class="modal-close" type="button" data-action="closeCheckout" aria-label="Cerrar">&times;</button>
+        </header>
+        <p class="form-intro">Ingresa los datos de la persona que recibira el pedido.</p>
+        <form id="checkoutForm">
+          <label for="customerName">Nombre completo</label>
+          <input id="customerName" name="name" autocomplete="name" minlength="2" required />
+          <label for="customerAddress">Direccion de envio</label>
+          <textarea id="customerAddress" name="address" autocomplete="street-address" rows="3" minlength="8" required></textarea>
+          <label for="customerPhone">Telefono de contacto</label>
+          <input id="customerPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+          <div class="checkout-summary"><span id="checkoutItemCount">0 productos</span><strong id="checkoutTotal">$0.00</strong></div>
+          <button class="submit-button" type="submit">Confirmar pedido</button>
+        </form>
+        <p class="privacy-note">Prototipo: tus datos se guardan solo en este navegador para la demostracion.</p>
+      </section>
+    </div>
+
+    <div class="modal-layer admin-layer" id="adminModal" hidden>
+      <div class="modal-backdrop" data-action="closeAdmin"></div>
+      <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <header class="admin-header">
+          <div>
+            <span class="eyebrow">STORE MARKET</span>
+            <h2 id="adminTitle">Panel de administrador</h2>
+          </div>
+          <button class="modal-close" type="button" data-action="closeAdmin" aria-label="Cerrar">&times;</button>
+        </header>
+        <div class="admin-content">
+          <div class="admin-notice">Vista de demostracion. No tiene inicio de sesion ni control de acceso.</div>
+          <div class="admin-stats">
+            <article><span>Pedidos</span><strong id="adminOrderCount">0</strong></article>
+            <article><span>Ventas registradas</span><strong id="adminRevenue">$0.00</strong></article>
+            <article><span>Pendientes</span><strong id="adminPending">0</strong></article>
+          </div>
+          <div class="admin-orders-heading"><div><span class="eyebrow">GESTION</span><h3>Pedidos recientes</h3></div><button id="refreshOrders" type="button">Actualizar</button></div>
+          <div id="adminOrders" class="admin-orders"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
